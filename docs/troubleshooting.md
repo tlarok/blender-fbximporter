@@ -1,53 +1,75 @@
 # Troubleshooting
 
-Below are some common issues you may encounter during the process and how to resolve them.
+Back to [Blender](index.md), [Flver](flver.md) or [Havok](havok.md)
 
----
+## Blender
 
-## 1. **Export Doesn’t Execute**
+### Save the .blend file first
 
-* **Transformations not applied**:
-  If the export does not execute correctly, this is often caused by unapplied transformations. The addon automatically applies transformations, but **12thAvenger’s tool** does not.
-  To avoid mismatches, in Blender select **all display meshes** that will be included in the FLVER **along with the armature**, then go to:
-  **Object → Apply → All Transformations**.
-  After that, re-import the model into FLVER and repeat the export process.
-  
-* **Incorrect Havok Installation**
-  If Havok is installed incorrectly, you may:
+The addon needs a saved `.blend` file, because it puts its files next to it. Save it and try again.
 
-	* Not see the **Cloth** option at all
-	* See the **Cloth** option highlighted in red
-	* See a warning similar to the image below
+### Exported, but the Filter Manager path is not set
 
-	If any of these occur, Havok was installed incorrectly or a step was missed.
-	Return to the [setup](setup.md) guide and carefully repeat the installation steps.
+Your FBX was exported, but the addon doesn't know where the Filter Manager is. Choose `hctStandAloneFilterManager.exe` in the addon's settings, see [Set up the addon](index.md#set-up-the-addon). Then press **Open Scene**.
 
-	![Wrongly installed Havok](../assets/images/broken_havok.png)
----
+### FBXImporter.exe failed
 
-## 2. **Cloth Is Weirdly Deformed**
+Install the **Visual C++ Redistributable for Visual Studio 2012** from [Downloads](index.md#downloads) and export again.
 
-* **Non-normalized weight painting**:
-  If the cloth mesh appears distorted or deformed in-game, the weight paint is likely not normalized. To fix this, check all display meshes and proxy models. Enter **Weight Paint Mode**, then use:
-  **Weight → Normalize All**.
-  Afterward, re-export the scene, re-import everything into FLVER, and re-export the cloth.
+### File was missing, export again
 
----
+There is no exported scene yet. Press **Export** first, **Open Scene** only opens the last export.
 
-## 3. **Vertices Are Flying Into Space**
+## Filter Manager
 
-* **Non-normalized weight painting**:
-  If the mesh stretches or explodes in-game, the weight paint may not be normalized. This issue is usually easy to fix. Verify all display meshes and proxy models, enter **Weight Paint Mode**, and select:
-  **Weight → Normalize All**.
-  Then re-export the scene, re-import the display model into FLVER, and re-export the cloth.
+### The filter list is empty
 
-* **Missing weight painting**:
-  If parts of the mesh have **no weight paint at all**, normalization will not fix the issue. Vertices without any bone influence can fly off or behave unpredictably in-game.
-  In this case, you must manually assign proper weights to the affected vertices. If you are not familiar with weight painting or rigging, it is strongly recommended to watch some basic **3D modeling and rigging tutorials** before continuing.
+Close the Filter Manager, press **Create HKO** in Blender and then **Open Scene**.
 
-* **Incorrect mesh order in FLVER**:
-  If the mesh was imported in an unusual or incorrect order, this can also cause the issue. Go back to the [save result](howto/save_result.md) step and repeat the process from there.
+### There is no Cloth tab, or it's red
 
----
+Havok is not installed correctly or a step was missed. Go back to [Install Havok](index.md#install-havok) and repeat it carefully, including the correct keys and the `.dll`.
 
-If you encounter any other issues not covered in this guide, feel free to contact me on the [Discord server](https://discord.gg/zcvPMmBF). My username is **Tlarok**.
+### Run Configuration gives an error, or nothing is exported
+
+The meshes in Havok and in your `.flver` don't match. Check these:
+
+1. **Transform:** the one in the addon's settings and the one in FbxImporter have to match, see [Transform](flver.md#transform). If you change it in the addon, press **Create HKO** again.
+2. **Applied transforms:** in Blender, select the display meshes and the armature and use **Object -> Apply -> All Transforms**.
+3. **Same meshes:** the `.flver` needs the meshes from your last export. If you changed a mesh after that, export again and import it into the `.flver` again.
+4. **Location:** save the file in the folder your FBX is in, Havok can't write it anywhere else.
+
+### The cloth lies down or is mirrored
+
+The **Transform** in the addon's settings doesn't match the FBX you imported, see [Prepare the armature and mesh](index.md#prepare-the-armature-and-mesh). Change it, press **Create HKO** and then **Open Scene**.
+
+## In the game
+
+### The cloth is weirdly deformed
+
+The weights are likely not normalized. Check all display meshes and proxies:
+
+1. In Weight Paint mode, use **Weights -> Normalize All**.
+2. Export the scene again.
+3. Import the display meshes into the `.flver` again.
+4. Export the `.hkx` again.
+
+### Vertices are flying into space
+
+- **The weights are not normalized:** do the same as above.
+- **Some vertices have no weights:** normalizing doesn't fix these, you have to weight paint them. The **Issues** box in the addon shows if a mesh has any.
+- **Wrong vertex order:** your mesh could be edited after you made the `.flver`, so it's different from the one in it. Import the FBX into the `.flver` again, see [Import the meshes](flver.md#import-the-meshes).
+
+### The cloth doesn't move
+
+- Check that the export worked and Havok didn't write an empty `.hkx`.
+- Check that the `.dcx` has both the `.hkx` and the `.clm2` in it.
+- Check that the mesh has a material with `_cloth` in its name.
+
+### The game crashes
+
+For Dark Souls 3 and Bloodborne, the proxy and the display mesh need more than 1 active vertex group each. Also check that you converted the `.xml` to 2014 first, and that DS3HavokConverter didn't give any warnings.
+
+## Still not working?
+
+Ask on the [?ServerName?](https://discord.gg/emk4E6ny) Discord server. Feel free to ping me there, my name is `Tlarok`.

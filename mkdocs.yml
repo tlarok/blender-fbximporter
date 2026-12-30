@@ -1,6 +1,6 @@
 site_name: blender_fbximporter
 repo_url: https://github.com/tlarok/blender-fbximporter
-site_url: https://github.com/tlarok/blender-fbximporter  # TODO
+site_url: https://tlarok.github.io/blender-fbximporter/
 site_author: Tlarok
 site_description: "Blender plugin for setting up Havok cloth simulations"
 copyright: Tlarok
@@ -16,7 +16,6 @@ theme:
     - navigation.tabs
     - navigation.indexes
     - navigation.instant
-    - navigation.tabs
     - navigation.tracking
     - navigation.top
     - search.highlight
@@ -29,23 +28,16 @@ theme:
 
 nav:
   - Home: index.md
-  - Start Here!: preface.md
-  - Setup: setup.md
-  - HowTo:
-    - Prepare your Armature: howto/armature.md
-    - Setup your simulation mesh: howto/mesh_setup.md
-    - Import your scene into Havok: howto/mesh_export.md
-    - Configure the cloth simulation:
-      - Simple: howto/sim_simple.md
-      - Thick (one mesh): howto/sim_thick_one_mesh.md
-      - Thick (two mesh): howto/sim_thick_two_mesh.md
-    - Export Simulation Results: howto/save_result.md
+  - Flver: flver.md
+  - Havok: havok.md
   - Troubleshooting: troubleshooting.md
 
 plugins:
   - search
-  
+
 markdown_extensions:
+  - admonition
+  - attr_list
   - pymdownx.betterem:
       smart_enable: all
   - pymdownx.caret
@@ -55,12 +47,13 @@ markdown_extensions:
   - pymdownx.keys
   - pymdownx.mark
   - pymdownx.smartsymbols
-  - pymdownx.details
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.tilde
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
