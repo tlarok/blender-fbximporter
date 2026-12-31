@@ -45,11 +45,11 @@ These are not covered by the guide. They would need tools that likely don't exis
 
 - [DS3HavokConverter](https://github.com/The12thAvenger/DS3HavokConverter/releases/tag/v1.1)
 - [hkxpackbb](https://discord.com/channels/529802828278005773/529900741998149643/699509305929629849)
-- [hkxpack](https://discord.com/channels/529802828278005773/529900741998149643/1187076379116839033)
+- [hkxpack](https://github.com/JeNoVaViRuS/hkxpack-souls/releases)
 - [Aqua Toolset](https://github.com/Shadowth117/Aqua-Toolset/releases/tag/12_21_2026)
 
 !!! note
-    The hkxpack and hkxpackbb links only work after you join the [?ServerName?](https://discord.gg/emk4E6ny) Discord server.
+    hkxpackbb links only work after you join the [?ServerName?](https://discord.gg/emk4E6ny) Discord server.
 
 ## Getting ready
 

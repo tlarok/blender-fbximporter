@@ -560,7 +560,7 @@ You closed the Cloth Setup Tool and you're back in the Filter Manager. Choose yo
     5. In **Format**, choose **XML**.
     6. Press **Run Configuration**.
     7. Convert the `.xml` to a 2014 `.xml` with [DS3HavokConverter](https://github.com/The12thAvenger/DS3HavokConverter/releases/tag/v1.1). The console should not give you any warnings.
-    8. Convert the new `.xml` to `.hkx` with [hkxpack](https://discord.com/channels/529802828278005773/529900741998149643/1187076379116839033).
+    8. Convert the new `.xml` to `.hkx` with [hkxpack](https://github.com/JeNoVaViRuS/hkxpack-souls/releases).
 
 === "Bloodborne"
 
