@@ -31,7 +31,7 @@ These are not covered by the guide. They would need tools that likely don't exis
 
 - [Blender](https://www.blender.org/download/) 3.2 or newer
 - [Visual C++ Redistributable for Visual Studio 2012](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2012-vc-110)
-- [Havok FBX Importer](https://github.com/tlarok/blender-fbximporter/releases/tag/v4.00), the addon itself
+- [Havok FBX Importer](https://github.com/tlarok/blender-fbximporter/releases/tag/4.00), the addon itself
 - [Resources](https://github.com/idk70404/Resource), with the Havok installer and the new DLL
 
 ### Used during the guide
