@@ -1,0 +1,2383 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Blender plugin for setting up Havok cloth simulations">
+      
+      
+        <meta name="author" content="Tlarok">
+      
+      
+        <link rel="canonical" href="https://tlarok.github.io/blender-fbximporter/havok/">
+      
+      
+        <link rel="prev" href="../flver/">
+      
+      
+        <link rel="next" href="../troubleshooting/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Havok - blender_fbximporter</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="light-green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#havok" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="blender_fbximporter" class="md-header__button md-logo" aria-label="blender_fbximporter" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            blender_fbximporter
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Havok
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="light-green"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tlarok/blender-fbximporter" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../flver/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Flver
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Havok
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../troubleshooting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="blender_fbximporter" class="md-nav__button md-logo" aria-label="blender_fbximporter" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    blender_fbximporter
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tlarok/blender-fbximporter" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../flver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Havok
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Havok
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#filter-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filter Manager
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cloth-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloth Setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simple-1-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simple (1 mesh)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Simple (1 mesh)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-the-cloth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create the cloth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-it-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set it up
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Set it up">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        States
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transform-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transform set
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skin-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skin operator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gravity-and-damping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gravity and damping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mass-and-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mass and constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#total-mass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Total mass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simulate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skin-transition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skin transition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#save" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thick-1-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thick (1 mesh)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thick (1 mesh)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-the-cloth_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create the cloth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-it-up_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set it up
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Set it up">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#states_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        States
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transform-set_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transform set
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skin-operator_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skin operator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gravity-and-damping_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gravity and damping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mass-and-constraints_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mass and constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collision_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#total-mass_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Total mass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simulate_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skin-transition_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skin transition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#save_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thick-2-meshes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thick (2 meshes)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thick (2 meshes)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-the-cloth_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create the cloth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-it-up_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set it up
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Set it up">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#states_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        States
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transform-set_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transform set
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skin-operator_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skin operator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gravity-and-damping_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gravity and damping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mass-and-constraints_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mass and constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collision_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#total-mass_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Total mass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simulate_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skin-transition_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skin transition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#save_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explanation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Explanation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#order-of-constraints-simulate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of constraints (Simulate)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#put-it-in-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Put it in the game
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#filter-manager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Filter Manager
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cloth-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cloth Setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#simple-1-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simple (1 mesh)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Simple (1 mesh)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-the-cloth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create the cloth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-it-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set it up
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Set it up">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#states" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        States
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transform-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transform set
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skin-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skin operator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gravity-and-damping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gravity and damping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mass-and-constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mass and constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#total-mass" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Total mass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simulate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skin-transition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skin transition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#save" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thick-1-mesh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thick (1 mesh)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thick (1 mesh)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-the-cloth_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create the cloth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-it-up_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set it up
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Set it up">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#states_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        States
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transform-set_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transform set
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skin-operator_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skin operator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gravity-and-damping_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gravity and damping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mass-and-constraints_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mass and constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collision_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#total-mass_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Total mass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simulate_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skin-transition_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skin transition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#save_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#thick-2-meshes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Thick (2 meshes)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Thick (2 meshes)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#create-the-cloth_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create the cloth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#set-it-up_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set it up
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Set it up">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#states_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        States
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transform-set_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transform set
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skin-operator_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skin operator
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gravity-and-damping_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gravity and damping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mass-and-constraints_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mass and constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collision_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#total-mass_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Total mass
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#simulate_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simulate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skin-transition_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skin transition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#save_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Save
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#explanation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Explanation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Explanation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Values
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#constraints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constraints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#order-of-constraints-simulate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of constraints (Simulate)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Export
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#put-it-in-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Put it in the game
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="havok">Havok</h1>
+<p>Back to <a href="../flver/">Flver</a></p>
+<p>Your scene is open in the Filter Manager. If you closed it, press <strong>Open Scene</strong> in Blender.</p>
+<h2 id="filter-manager">Filter Manager</h2>
+<p>As said on the Blender page, you should see the Filter Manager with these filters:</p>
+<ol>
+<li>Transform Scene</li>
+<li>Create Tangents</li>
+<li>Create Skeletons</li>
+<li>Create Cloth Collidables</li>
+<li>Setup Cloth</li>
+<li>Execute Cloth Setup (DS3)</li>
+<li>Prune Types</li>
+<li>Write to Platform</li>
+</ol>
+<p><img alt="Filter Manager after an export" src="../assets/images/filter_manager.png" width="650" /></p>
+<details class="warning">
+<summary>My list looks different</summary>
+<ul>
+<li><strong>The list is empty:</strong> close the Filter Manager, press <strong>Create HKO</strong> in Blender and then <strong>Open Scene</strong>.</li>
+<li><strong>Some filters are missing:</strong> Havok might not be installed correctly. Go back to <a href="../#install-havok">Install Havok</a> and reinstall it with the correct keys.</li>
+<li><strong><code>Execute Cloth Setup (DS3)</code> is different from the image:</strong> you missed the <code>.dll</code> step. Go back to <a href="../#install-havok">Install Havok</a> and replace the <code>.dll</code>.</li>
+</ul>
+</details>
+<p>If everything is there, open the Cloth Setup Tool:</p>
+<ol>
+<li>In the list, select <strong>Setup Cloth</strong>.</li>
+<li>On the right you'll see <strong>Cloth Setup Tool Mode</strong>. Select <strong>Standalone</strong> if it's not selected.</li>
+<li>Press <strong>Launch Cloth Setup Tool</strong>. It should open a new window.</li>
+</ol>
+<p><img alt="Setup Cloth in the Filter Manager" src="../assets/images/hv_setup_cloth.png" width="600" /></p>
+<h2 id="cloth-setup">Cloth Setup</h2>
+<p>In the new window you'll see an empty cloth setup called <code>Cloth</code>. Delete it.</p>
+<p><img alt="Empty cloth in the Cloth Setup Tool" src="../assets/images/hv_empty_cloth.png" width="420" /></p>
+<p>Now follow one of these 3 types of cloth simulation:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it does</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#simple-1-mesh">Simple (1 mesh)</a></td>
+<td>The mesh is simulated directly</td>
+<td>Low poly meshes</td>
+</tr>
+<tr>
+<td><a href="#thick-1-mesh">Thick (1 mesh)</a></td>
+<td>One part of the mesh is simulated and deforms another part of the same mesh</td>
+<td>Meshes with thickness</td>
+</tr>
+<tr>
+<td><a href="#thick-2-meshes">Thick (2 meshes)</a></td>
+<td>The proxy is simulated and deforms the display mesh</td>
+<td>High poly meshes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="simple-1-mesh">Simple (1 mesh)</h2>
+<p>The mesh is simulated directly. You need the fixed selection on this mesh.</p>
+<h3 id="create-the-cloth">Create the cloth</h3>
+<ol>
+<li>
+<p>At the top left, open <strong>Script</strong> and choose <strong>Wizard Browser...</strong>.</p>
+<p><img alt="Script menu" src="../assets/images/wizard_browser_menu.png" width="320" /></p>
+</li>
+<li>
+<p>In the new window, choose <strong>Character Simple Clothing</strong>.</p>
+<p><img alt="Wizard Browser" src="../assets/images/wizard_browser.png" width="550" /></p>
+</li>
+<li>
+<p>Another window opens with the settings:</p>
+<p><img alt="Character Simple Clothing Wizard" src="../assets/images/wizard_simple.png" width="550" /></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What to choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mesh</td>
+<td>The mesh you want to have cloth simulation</td>
+</tr>
+<tr>
+<td>Skeleton</td>
+<td>The armature from your Blender scene</td>
+</tr>
+<tr>
+<td>Simulated Verts</td>
+<td>The vertices you want to simulate, either your selection or <code>&lt;ALL&gt;</code></td>
+</tr>
+<tr>
+<td>Fixed Particles</td>
+<td>Your fixed selection. You have to create one, Havok needs at least one fixed vertex</td>
+</tr>
+<tr>
+<td>Max Distance</td>
+<td>Your float attribute with the type <strong>Distance</strong>, or one value for the whole mesh</td>
+</tr>
+<tr>
+<td>Add Stretch Links</td>
+<td>Keep it on</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Press <strong>OK</strong>.</p>
+</li>
+</ol>
+<p>You will see the new cloth in the <strong>Cloth Items</strong> list on the left.</p>
+<h3 id="set-it-up">Set it up</h3>
+<p>These are the recommended settings.</p>
+<p>Everything here is inside your new cloth. Click the <code>+</code> next to a name to open it.</p>
+<h4 id="states">States</h4>
+<ol>
+<li>Select <strong>States</strong>, then the state inside, and rename it to <code>#01#</code>.</li>
+<li>Go back to <strong>States</strong> and press the file icon. It creates a new state, rename it to <code>#00#</code>.</li>
+</ol>
+<p><img alt="Name of a state" src="../assets/images/hv_state.png" width="650" /></p>
+<h4 id="transform-set">Transform set</h4>
+<ol>
+<li>Select <strong>Transform Sets</strong>, then the one inside. Its name is your armature's name with <code>TransformSet</code> or <code>Transforms</code> after it.</li>
+<li>Remove that last word and the space before it, so only the armature's name is left. For example, <code>Master TransformSet</code> becomes <code>Master</code>.</li>
+</ol>
+<p><img alt="Name of the transform set" src="../assets/images/hv_transform_set.png" width="650" /></p>
+<h4 id="skin-operator">Skin operator</h4>
+<ol>
+<li>Select <strong>Operators</strong>, then the one called your mesh's name + <code>SkinOp</code>.</li>
+<li>Turn off <strong>Tangents</strong> and <strong>Bitangents</strong>.</li>
+</ol>
+<p><img alt="Tangents and Bitangents in the skin operator" src="../assets/images/hv_skin.png" width="650" /></p>
+<h4 id="gravity-and-damping">Gravity and damping</h4>
+<ol>
+<li>Select <strong>Sim Cloths</strong>, then the one inside.</li>
+<li>Set <strong>Gravity</strong> to <code>0</code>, <code>-9.81</code>, <code>0</code> if it shows something else.</li>
+<li>Set <strong>Damping / second</strong> to <code>0.9</code>.</li>
+</ol>
+<p><img alt="Gravity and damping" src="../assets/images/hv_sim_cloth.png" width="650" /></p>
+<h4 id="mass-and-constraints">Mass and constraints</h4>
+<ol>
+<li>Inside the same sim cloth, select <strong>Constraints Options</strong>.</li>
+<li>
+<p>Set <strong>Mass</strong> to <code>0.33</code>.</p>
+<p><img alt="Mass and the list of constraints" src="../assets/images/hv_constraints.png" width="650" /></p>
+</li>
+<li>
+<p>In the <strong>Constraints</strong> list you should see 3 of them, with the types <strong>Standard Link</strong>, <strong>Stretch Link</strong> and <strong>Local Range</strong>.</p>
+</li>
+<li>
+<p>Press the file icon on the right to create 2 more: <strong>Bend Stiffness Constraints</strong> and <strong>Transition Constraints</strong>.</p>
+<p><img alt="Create New Constraint window" src="../assets/images/hv_new_constraint.png" width="550" /></p>
+</li>
+<li>
+<p>Select the new <code>BendStiffness Constraint</code> to open its settings. Set <strong>Bend Stiffness</strong> to <code>0.1</code>, or choose your float attribute with the type <strong>Float</strong>.</p>
+<p><img alt="Bend Stiffness settings" src="../assets/images/hv_bend_stiffness.png" width="650" /></p>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Havok has a bug: you can't edit the first 3 constraints until you restart the tool. If you want to edit them, press <strong>Ctrl + S</strong>, close the window and open it again from the Filter Manager.</p>
+</div>
+<h4 id="collision">Collision</h4>
+<p>Only if you created collidables. Remember that a collidable is a static object that follows a single bone, so you can't make one collidable for the whole body.</p>
+<ol>
+<li>Inside the same sim cloth, select <strong>Collision Options</strong>.</li>
+<li>Set <strong>Radius</strong> to <code>0.02</code>, or choose your float attribute with the type <strong>Distance</strong>.</li>
+<li>
+<p>If <strong>Collidables</strong> is empty, press the file icon on the right to add the ones you created.</p>
+<p><img alt="Collision Options with collidables" src="../assets/images/hv_collision.png" width="450" /></p>
+</li>
+<li>
+<p>A new window opens. Select the collidables you need, hold <strong>Ctrl</strong> to select more than one.</p>
+</li>
+<li>Leave <strong>Collide With Particles</strong> on <code>&lt;ALL&gt;</code>. If only some vertices should collide, choose a selection you made for them.</li>
+<li>If you have many collidables that could overlap, you can turn on <strong>Enable Pinch Detection</strong>. Hover over it to see its description.</li>
+<li>Press <strong>Add</strong> once you're done.</li>
+</ol>
+<p><strong>If a collidable follows the wrong bone:</strong> Havok takes the bone from the collidable's name. Double click the collidable and choose the right bone in <strong>Associated Bone</strong>.</p>
+<p><img alt="Associated Bone of a collidable" src="../assets/images/hv_collidable_bone.png" width="450" /></p>
+<h4 id="total-mass">Total mass</h4>
+<ol>
+<li>Inside the same sim cloth, open <strong>Advanced Options</strong> and select <strong>Particle-Force Interaction</strong>.</li>
+<li>Turn on <strong>Set Total Mass</strong> and set it to <code>10</code>.</li>
+</ol>
+<p><img alt="Total mass" src="../assets/images/hv_total_mass.png" width="650" /></p>
+<h4 id="simulate">Simulate</h4>
+<p>This one is optional.</p>
+<ol>
+<li>Go to <strong>Operators</strong>, select <strong>Simulate</strong>, then <strong>Default Config</strong> inside it.</li>
+<li>Select <strong>Smart Iterate</strong> and press <strong>Tweak Smart Order</strong>. It applies the execution order for you, so you don't have to change anything else here.</li>
+</ol>
+<p><img alt="Smart Iterate in the Default Config" src="../assets/images/hv_simulate.png" width="650" /></p>
+<h4 id="skin-transition">Skin transition</h4>
+<p>Only for Elden Ring and Elden Ring Nightreign.</p>
+<ol>
+<li>Press <strong>Ctrl + S</strong>, just in case.</li>
+<li>Open <strong>Script -&gt; Wizard Browser...</strong> again and choose <strong>Create Skin Transitions</strong>.</li>
+<li>In <strong>Cloth</strong>, choose your current cloth.</li>
+<li>In <strong>Simulated State</strong>, choose <code>#01#</code>.</li>
+<li>
+<p>Press <strong>Create Skin Transitions</strong>.</p>
+<p><img alt="Skin Transitions Wizard" src="../assets/images/hv_transition_wizard.png" width="450" /></p>
+</li>
+<li>
+<p>Select <strong>Operators</strong>, then <code>Skin Sim</code>. If <strong>Tangents</strong> and <strong>Bitangents</strong> are on, turn them off.</p>
+</li>
+</ol>
+<h4 id="save">Save</h4>
+<p>Press <strong>Ctrl + S</strong> to save.</p>
+<p>You can repeat these steps for as many meshes as you have with a <code>_cloth</code> material in your <code>.flver</code>. Once they're all done and saved, you can close the window.</p>
+<p>Next: <a href="#export">Export</a></p>
+<p>Want to know what each value means? See <a href="#explanation">Explanation</a>.</p>
+<h2 id="thick-1-mesh">Thick (1 mesh)</h2>
+<p>One part of the mesh is simulated, and it deforms another part of the same mesh. You need 3 selections on this mesh: one to simulate, one to deform and the fixed one.</p>
+<h3 id="create-the-cloth_1">Create the cloth</h3>
+<ol>
+<li>
+<p>At the top left, open <strong>Script</strong> and choose <strong>Wizard Browser...</strong>.</p>
+<p><img alt="Script menu" src="../assets/images/wizard_browser_menu.png" width="320" /></p>
+</li>
+<li>
+<p>In the new window, choose <strong>Character Thick Clothing (Single Mesh)</strong>.</p>
+<p><img alt="Wizard Browser" src="../assets/images/wizard_browser.png" width="550" /></p>
+</li>
+<li>
+<p>Another window opens with the settings:</p>
+<p><img alt="Character Thick Clothing (Single Mesh) Wizard" src="../assets/images/wizard_thick_one_mesh.png" width="600" /></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What to choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mesh</td>
+<td>The mesh you want to have cloth simulation</td>
+</tr>
+<tr>
+<td>Skeleton</td>
+<td>The armature from your Blender scene</td>
+</tr>
+<tr>
+<td>Simulated Verts</td>
+<td>The selection you want to simulate</td>
+</tr>
+<tr>
+<td>Deformed Verts</td>
+<td>The selection that should follow the simulated one</td>
+</tr>
+<tr>
+<td>Fixed Particles</td>
+<td>Your fixed selection. You have to create one, Havok needs at least one fixed vertex</td>
+</tr>
+<tr>
+<td>Max Dist</td>
+<td>Your float attribute with the type <strong>Distance</strong>, or one value for the whole mesh</td>
+</tr>
+<tr>
+<td>Add Stretch Links</td>
+<td>Keep it on</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Press <strong>OK</strong>.</p>
+</li>
+</ol>
+<p>You will see the new cloth in the <strong>Cloth Items</strong> list on the left.</p>
+<h3 id="set-it-up_1">Set it up</h3>
+<p>These are the recommended settings.</p>
+<p>Everything here is inside your new cloth. Click the <code>+</code> next to a name to open it.</p>
+<h4 id="states_1">States</h4>
+<ol>
+<li>Select <strong>States</strong>, then the state inside, and rename it to <code>#01#</code>.</li>
+<li>Go back to <strong>States</strong> and press the file icon. It creates a new state, rename it to <code>#00#</code>.</li>
+</ol>
+<p><img alt="Name of a state" src="../assets/images/hv_state.png" width="650" /></p>
+<h4 id="transform-set_1">Transform set</h4>
+<ol>
+<li>Select <strong>Transform Sets</strong>, then the one inside. Its name is your armature's name with <code>TransformSet</code> or <code>Transforms</code> after it.</li>
+<li>Remove that last word and the space before it, so only the armature's name is left. For example, <code>Master TransformSet</code> becomes <code>Master</code>.</li>
+</ol>
+<p><img alt="Name of the transform set" src="../assets/images/hv_transform_set.png" width="650" /></p>
+<h4 id="skin-operator_1">Skin operator</h4>
+<ol>
+<li>Select <strong>Operators</strong>, then <code>Skin</code>.</li>
+<li>Turn off <strong>Tangents</strong> and <strong>Bitangents</strong>.</li>
+<li>Select <code>Deform Rest Of Mesh</code> and turn them off there too.</li>
+</ol>
+<p><img alt="Tangents and Bitangents in the skin operator" src="../assets/images/hv_skin.png" width="650" /></p>
+<h4 id="gravity-and-damping_1">Gravity and damping</h4>
+<ol>
+<li>Select <strong>Sim Cloths</strong>, then the one inside.</li>
+<li>Set <strong>Gravity</strong> to <code>0</code>, <code>-9.81</code>, <code>0</code> if it shows something else.</li>
+<li>Set <strong>Damping / second</strong> to <code>0.9</code>.</li>
+</ol>
+<p><img alt="Gravity and damping" src="../assets/images/hv_sim_cloth.png" width="650" /></p>
+<h4 id="mass-and-constraints_1">Mass and constraints</h4>
+<ol>
+<li>Inside the same sim cloth, select <strong>Constraints Options</strong>.</li>
+<li>
+<p>Set <strong>Mass</strong> to <code>0.33</code>.</p>
+<p><img alt="Mass and the list of constraints" src="../assets/images/hv_constraints.png" width="650" /></p>
+</li>
+<li>
+<p>In the <strong>Constraints</strong> list you should see 3 of them, with the types <strong>Standard Link</strong>, <strong>Stretch Link</strong> and <strong>Local Range</strong>.</p>
+</li>
+<li>
+<p>Press the file icon on the right to create 2 more: <strong>Bend Stiffness Constraints</strong> and <strong>Transition Constraints</strong>.</p>
+<p><img alt="Create New Constraint window" src="../assets/images/hv_new_constraint.png" width="550" /></p>
+</li>
+<li>
+<p>Select the new <code>BendStiffness Constraint</code> to open its settings. Set <strong>Bend Stiffness</strong> to <code>0.1</code>, or choose your float attribute with the type <strong>Float</strong>.</p>
+<p><img alt="Bend Stiffness settings" src="../assets/images/hv_bend_stiffness.png" width="650" /></p>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Havok has a bug: you can't edit the first 3 constraints until you restart the tool. If you want to edit them, press <strong>Ctrl + S</strong>, close the window and open it again from the Filter Manager.</p>
+</div>
+<h4 id="collision_1">Collision</h4>
+<p>Only if you created collidables. Remember that a collidable is a static object that follows a single bone, so you can't make one collidable for the whole body.</p>
+<ol>
+<li>Inside the same sim cloth, select <strong>Collision Options</strong>.</li>
+<li>Set <strong>Radius</strong> to <code>0.02</code>, or choose your float attribute with the type <strong>Distance</strong>.</li>
+<li>
+<p>If <strong>Collidables</strong> is empty, press the file icon on the right to add the ones you created.</p>
+<p><img alt="Collision Options with collidables" src="../assets/images/hv_collision.png" width="450" /></p>
+</li>
+<li>
+<p>A new window opens. Select the collidables you need, hold <strong>Ctrl</strong> to select more than one.</p>
+</li>
+<li>Leave <strong>Collide With Particles</strong> on <code>&lt;ALL&gt;</code>. If only some vertices should collide, choose a selection you made for them.</li>
+<li>If you have many collidables that could overlap, you can turn on <strong>Enable Pinch Detection</strong>. Hover over it to see its description.</li>
+<li>Press <strong>Add</strong> once you're done.</li>
+</ol>
+<p><strong>If a collidable follows the wrong bone:</strong> Havok takes the bone from the collidable's name. Double click the collidable and choose the right bone in <strong>Associated Bone</strong>.</p>
+<p><img alt="Associated Bone of a collidable" src="../assets/images/hv_collidable_bone.png" width="450" /></p>
+<h4 id="total-mass_1">Total mass</h4>
+<ol>
+<li>Inside the same sim cloth, open <strong>Advanced Options</strong> and select <strong>Particle-Force Interaction</strong>.</li>
+<li>Turn on <strong>Set Total Mass</strong> and set it to <code>10</code>.</li>
+</ol>
+<p><img alt="Total mass" src="../assets/images/hv_total_mass.png" width="650" /></p>
+<h4 id="simulate_1">Simulate</h4>
+<p>This one is optional.</p>
+<ol>
+<li>Go to <strong>Operators</strong>, select <strong>Sim</strong>, then <strong>Default Config</strong> inside it.</li>
+<li>Select <strong>Smart Iterate</strong> and press <strong>Tweak Smart Order</strong>. It applies the execution order for you, so you don't have to change anything else here.</li>
+</ol>
+<p><img alt="Smart Iterate in the Default Config" src="../assets/images/hv_simulate.png" width="650" /></p>
+<h4 id="skin-transition_1">Skin transition</h4>
+<p>Only for Elden Ring and Elden Ring Nightreign.</p>
+<ol>
+<li>Press <strong>Ctrl + S</strong>, just in case.</li>
+<li>Open <strong>Script -&gt; Wizard Browser...</strong> again and choose <strong>Create Skin Transitions</strong>.</li>
+<li>In <strong>Cloth</strong>, choose your current cloth.</li>
+<li>In <strong>Simulated State</strong>, choose <code>#01#</code>.</li>
+<li>
+<p>Press <strong>Create Skin Transitions</strong>.</p>
+<p><img alt="Skin Transitions Wizard" src="../assets/images/hv_transition_wizard.png" width="450" /></p>
+</li>
+<li>
+<p>Select <strong>Operators</strong>, then the new skin operator, <code>[Skin]</code> in the screenshot. Turn off <strong>Tangents</strong> and <strong>Bitangents</strong>.</p>
+<p><img alt="New skin operator" src="../assets/images/hv_transition_skin.png" width="650" /></p>
+</li>
+</ol>
+<h4 id="save_1">Save</h4>
+<p>Press <strong>Ctrl + S</strong> to save.</p>
+<p>You can repeat these steps for as many meshes as you have with a <code>_cloth</code> material in your <code>.flver</code>. Once they're all done and saved, you can close the window.</p>
+<p>Next: <a href="#export">Export</a></p>
+<p>Want to know what each value means? See <a href="#explanation">Explanation</a>.</p>
+<h2 id="thick-2-meshes">Thick (2 meshes)</h2>
+<p>The proxy is simulated, and it deforms the display mesh. You need the fixed selection on the proxy.</p>
+<h3 id="create-the-cloth_2">Create the cloth</h3>
+<ol>
+<li>
+<p>At the top left, open <strong>Script</strong> and choose <strong>Wizard Browser...</strong>.</p>
+<p><img alt="Script menu" src="../assets/images/wizard_browser_menu.png" width="320" /></p>
+</li>
+<li>
+<p>In the new window, choose <strong>Character Thick Clothing (Two Meshes)</strong>.</p>
+<p><img alt="Wizard Browser" src="../assets/images/wizard_browser.png" width="550" /></p>
+</li>
+<li>
+<p>Another window opens with the settings:</p>
+<p><img alt="Character Thick Clothing (Two Meshes) Wizard" src="../assets/images/wizard_thick_two_mesh.png" width="600" /></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What to choose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Display Mesh</td>
+<td>The mesh you want to see in game</td>
+</tr>
+<tr>
+<td>Deformed Verts</td>
+<td>The vertices of the display mesh that should follow the proxy, either your selection or <code>&lt;ALL&gt;</code></td>
+</tr>
+<tr>
+<td>Simulation Mesh</td>
+<td>The proxy</td>
+</tr>
+<tr>
+<td>Skeleton</td>
+<td>The armature from your Blender scene</td>
+</tr>
+<tr>
+<td>Fixed Particles</td>
+<td>Your fixed selection on the proxy. You have to create one, Havok needs at least one fixed vertex</td>
+</tr>
+<tr>
+<td>Max Distance</td>
+<td>Your float attribute with the type <strong>Distance</strong> on the proxy, or one value for the whole proxy</td>
+</tr>
+<tr>
+<td>Add Stretch Links</td>
+<td>Keep it on</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Press <strong>OK</strong>.</p>
+</li>
+</ol>
+<p>You will see the new cloth in the <strong>Cloth Items</strong> list on the left.</p>
+<p><img alt="States and operators with two meshes" src="../assets/images/hv_thick_two_operators.png" width="420" /></p>
+<h3 id="set-it-up_2">Set it up</h3>
+<p>These are the recommended settings.</p>
+<p>Everything here is inside your new cloth. Click the <code>+</code> next to a name to open it.</p>
+<h4 id="states_2">States</h4>
+<ol>
+<li>Select <strong>States</strong>, then the state inside, and rename it to <code>#01#</code>.</li>
+<li>Go back to <strong>States</strong> and press the file icon. It creates a new state, rename it to <code>#00#</code>.</li>
+</ol>
+<p><img alt="Name of a state" src="../assets/images/hv_state.png" width="650" /></p>
+<h4 id="transform-set_2">Transform set</h4>
+<ol>
+<li>Select <strong>Transform Sets</strong>, then the one inside. Its name is your armature's name with <code>TransformSet</code> or <code>Transforms</code> after it.</li>
+<li>Remove that last word and the space before it, so only the armature's name is left. For example, <code>Master TransformSet</code> becomes <code>Master</code>.</li>
+</ol>
+<p><img alt="Name of the transform set" src="../assets/images/hv_transform_set.png" width="650" /></p>
+<h4 id="skin-operator_2">Skin operator</h4>
+<ol>
+<li>Select <strong>Operators</strong>, then <code>Skin Display</code>.</li>
+<li>Turn off <strong>Tangents</strong> and <strong>Bitangents</strong>.</li>
+<li>Select <code>Deform Display Mesh</code> and turn them off there too.</li>
+</ol>
+<p><img alt="Tangents and Bitangents in the skin operator" src="../assets/images/hv_skin.png" width="650" /></p>
+<h4 id="gravity-and-damping_2">Gravity and damping</h4>
+<ol>
+<li>Select <strong>Sim Cloths</strong>, then the one inside.</li>
+<li>Set <strong>Gravity</strong> to <code>0</code>, <code>-9.81</code>, <code>0</code> if it shows something else.</li>
+<li>Set <strong>Damping / second</strong> to <code>0.9</code>.</li>
+</ol>
+<p><img alt="Gravity and damping" src="../assets/images/hv_sim_cloth.png" width="650" /></p>
+<h4 id="mass-and-constraints_2">Mass and constraints</h4>
+<ol>
+<li>Inside the same sim cloth, select <strong>Constraints Options</strong>.</li>
+<li>
+<p>Set <strong>Mass</strong> to <code>0.33</code>.</p>
+<p><img alt="Mass and the list of constraints" src="../assets/images/hv_constraints.png" width="650" /></p>
+</li>
+<li>
+<p>In the <strong>Constraints</strong> list you should see 3 of them, with the types <strong>Standard Link</strong>, <strong>Stretch Link</strong> and <strong>Local Range</strong>.</p>
+</li>
+<li>
+<p>Press the file icon on the right to create 2 more: <strong>Bend Stiffness Constraints</strong> and <strong>Transition Constraints</strong>.</p>
+<p><img alt="Create New Constraint window" src="../assets/images/hv_new_constraint.png" width="550" /></p>
+</li>
+<li>
+<p>Select the new <code>BendStiffness Constraint</code> to open its settings. Set <strong>Bend Stiffness</strong> to <code>0.1</code>, or choose your float attribute with the type <strong>Float</strong>.</p>
+<p><img alt="Bend Stiffness settings" src="../assets/images/hv_bend_stiffness.png" width="650" /></p>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Havok has a bug: you can't edit the first 3 constraints until you restart the tool. If you want to edit them, press <strong>Ctrl + S</strong>, close the window and open it again from the Filter Manager.</p>
+</div>
+<h4 id="collision_2">Collision</h4>
+<p>Only if you created collidables. Remember that a collidable is a static object that follows a single bone, so you can't make one collidable for the whole body.</p>
+<ol>
+<li>Inside the same sim cloth, select <strong>Collision Options</strong>.</li>
+<li>Set <strong>Radius</strong> to <code>0.02</code>, or choose your float attribute with the type <strong>Distance</strong>.</li>
+<li>
+<p>If <strong>Collidables</strong> is empty, press the file icon on the right to add the ones you created.</p>
+<p><img alt="Collision Options with collidables" src="../assets/images/hv_collision.png" width="450" /></p>
+</li>
+<li>
+<p>A new window opens. Select the collidables you need, hold <strong>Ctrl</strong> to select more than one.</p>
+</li>
+<li>Leave <strong>Collide With Particles</strong> on <code>&lt;ALL&gt;</code>. If only some vertices should collide, choose a selection you made for them.</li>
+<li>If you have many collidables that could overlap, you can turn on <strong>Enable Pinch Detection</strong>. Hover over it to see its description.</li>
+<li>Press <strong>Add</strong> once you're done.</li>
+</ol>
+<p><strong>If a collidable follows the wrong bone:</strong> Havok takes the bone from the collidable's name. Double click the collidable and choose the right bone in <strong>Associated Bone</strong>.</p>
+<p><img alt="Associated Bone of a collidable" src="../assets/images/hv_collidable_bone.png" width="450" /></p>
+<h4 id="total-mass_2">Total mass</h4>
+<ol>
+<li>Inside the same sim cloth, open <strong>Advanced Options</strong> and select <strong>Particle-Force Interaction</strong>.</li>
+<li>Turn on <strong>Set Total Mass</strong> and set it to <code>10</code>.</li>
+</ol>
+<p><img alt="Total mass" src="../assets/images/hv_total_mass.png" width="650" /></p>
+<h4 id="simulate_2">Simulate</h4>
+<p>This one is optional.</p>
+<ol>
+<li>Go to <strong>Operators</strong>, select <strong>Simulate</strong>, then <strong>Default Config</strong> inside it.</li>
+<li>Select <strong>Smart Iterate</strong> and press <strong>Tweak Smart Order</strong>. It applies the execution order for you, so you don't have to change anything else here.</li>
+</ol>
+<p><img alt="Smart Iterate in the Default Config" src="../assets/images/hv_simulate.png" width="650" /></p>
+<h4 id="skin-transition_2">Skin transition</h4>
+<p>Only for Elden Ring and Elden Ring Nightreign.</p>
+<ol>
+<li>Press <strong>Ctrl + S</strong>, just in case.</li>
+<li>Open <strong>Script -&gt; Wizard Browser...</strong> again and choose <strong>Create Skin Transitions</strong>.</li>
+<li>In <strong>Cloth</strong>, choose your current cloth.</li>
+<li>In <strong>Simulated State</strong>, choose <code>#01#</code>.</li>
+<li>
+<p>Press <strong>Create Skin Transitions</strong>.</p>
+<p><img alt="Skin Transitions Wizard" src="../assets/images/hv_transition_wizard.png" width="450" /></p>
+</li>
+<li>
+<p>Select <strong>Operators</strong>, then the new skin operator, <code>[Skin]</code> in the screenshot. Turn off <strong>Tangents</strong> and <strong>Bitangents</strong>.</p>
+<p><img alt="New skin operator" src="../assets/images/hv_transition_skin.png" width="650" /></p>
+</li>
+</ol>
+<h4 id="save_2">Save</h4>
+<p>Press <strong>Ctrl + S</strong> to save.</p>
+<p>You can repeat these steps for as many meshes as you have with a <code>_cloth</code> material in your <code>.flver</code>. Once they're all done and saved, you can close the window.</p>
+<p>Next: <a href="#export">Export</a></p>
+<p>Want to know what each value means? See <a href="#explanation">Explanation</a>.</p>
+<h2 id="explanation">Explanation</h2>
+<p>This is the same for all 3 types.</p>
+<h3 id="values">Values</h3>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gravity</td>
+<td>The direction and strength of the force that pulls the cloth</td>
+</tr>
+<tr>
+<td>Damping / second</td>
+<td>How long the mesh takes to get to its rest pose, from <code>0.000001</code> to <code>1</code>. The higher the value, the slower the vertices move</td>
+</tr>
+<tr>
+<td>Mass</td>
+<td>How strongly the constraints affect the simulation. It's the only float attribute that can be higher than <code>1</code></td>
+</tr>
+<tr>
+<td>Total Mass</td>
+<td>Used for wind. The lower the value, the stronger the wind pushes the cloth</td>
+</tr>
+</tbody>
+</table>
+<h3 id="constraints">Constraints</h3>
+<p><strong>StandardLinks</strong> tell Havok how far the vertices are allowed to be from each other.</p>
+<ul>
+<li><strong>Stiffness:</strong> how strong the effect is.</li>
+<li><strong>Allowed Compression:</strong> how close the vertices are allowed to get to each other.</li>
+<li><strong>Allowed Stretching:</strong> how far away the vertices are allowed to get from each other.</li>
+</ul>
+<p><strong>StretchLinks</strong> create tension between the simulated and the fixed particles. The fixed particles work like anchors that keep the shape of the mesh.</p>
+<ul>
+<li><strong>Stiffness:</strong> how strong the effect is.</li>
+<li><strong>Rigid Factor:</strong> how strongly the anchors keep the shape.</li>
+</ul>
+<p><strong>LocalRange</strong> limits the simulation to a set distance. When you select it, you'll see the limit of each vertex in the preview.</p>
+<ul>
+<li><strong>Shape:</strong> the shape used to limit the movement.</li>
+<li><strong>Shape type + Radius:</strong> the general radius.</li>
+<li><strong>Max Normal Distance:</strong> the maximum distance in the direction of the vertex normal.</li>
+<li><strong>Min Normal Distance:</strong> the same, but in the opposite direction. It uses negative values, so if you use an attribute, don't forget to turn on <strong>Override Scale</strong> and set <strong>Max</strong> to <code>-1</code>.</li>
+</ul>
+<p><strong>Bend Stiffness Constraints</strong> make the cloth stiffer where its faces fold close to each other. Havok doesn't support self collision, so this constraint is used instead.</p>
+<ul>
+<li><strong>Bend Stiffness:</strong> how strong the effect is.</li>
+</ul>
+<p><strong>Transition Constraints</strong> give the simulation momentum. Hover over each setting to read its description.</p>
+<h3 id="order-of-constraints-simulate">Order of constraints (Simulate)</h3>
+<p>The order in which the constraints are applied to the simulation. A constraint can be applied twice, or not at all.</p>
+<ul>
+<li><strong>Sub Steps:</strong> how many times per frame this is done.</li>
+</ul>
+<h2 id="export">Export</h2>
+<p>You closed the Cloth Setup Tool and you're back in the Filter Manager. Choose your game:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Elden Ring and Nightreign</label><label for="__tabbed_1_2">Dark Souls 3</label><label for="__tabbed_1_3">Bloodborne</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>In the Filter Manager, select <strong>Execute Cloth Setup (DS3)</strong>.</li>
+<li>Type anything in <strong>Flver Filename</strong>, otherwise you can't press the <strong>...</strong> button. Then press <strong>...</strong> and choose the <code>.flver</code> you made in the <a href="../flver/">Flver step</a>.</li>
+<li>Select <strong>Write to Platform</strong>.</li>
+<li>Press <strong>...</strong> and choose where to save the <code>.hkx</code>. It has to be the folder your FBX is in, <code>export_data\bin</code> or your own <strong>Export folder</strong>. Havok can't write the file outside of the project location.</li>
+<li>In <strong>Format</strong>, choose <strong>Targeted binary</strong>, then <code>MSVC x64, XBoxOne, Switch64</code>.</li>
+<li>Press <strong>Run Configuration</strong>.</li>
+</ol>
+<p><img alt="Write to Platform" src="../assets/images/hv_write_to_platform.png" width="300" /></p>
+</div>
+<div class="tabbed-block">
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Make sure that the proxy and the display mesh have more than 1 active vertex group each, otherwise the game will crash.</p>
+</div>
+<ol>
+<li>In the Filter Manager, select <strong>Execute Cloth Setup (DS3)</strong>.</li>
+<li>Type anything in <strong>Flver Filename</strong>, otherwise you can't press the <strong>...</strong> button. Then press <strong>...</strong> and choose the <code>.flver</code> you made in the <a href="../flver/">Flver step</a>.</li>
+<li>Select <strong>Write to Platform</strong>.</li>
+<li>Press <strong>...</strong> and choose where to save the <code>.xml</code>. It has to be the folder your FBX is in, <code>export_data\bin</code> or your own <strong>Export folder</strong>. Havok can't write the file outside of the project location.</li>
+<li>In <strong>Format</strong>, choose <strong>XML</strong>.</li>
+<li>Press <strong>Run Configuration</strong>.</li>
+<li>Convert the <code>.xml</code> to a 2014 <code>.xml</code> with <a href="https://github.com/The12thAvenger/DS3HavokConverter/releases/tag/v1.1">DS3HavokConverter</a>. The console should not give you any warnings.</li>
+<li>Convert the new <code>.xml</code> to <code>.hkx</code> with <a href="https://github.com/JeNoVaViRuS/hkxpack-souls/releases">hkxpack</a>.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Make sure that the proxy and the display mesh have more than 1 active vertex group each, otherwise the game will crash.</p>
+</div>
+<ol>
+<li>In the Filter Manager, select <strong>Execute Cloth Setup (DS3)</strong>.</li>
+<li>Type anything in <strong>Flver Filename</strong>, otherwise you can't press the <strong>...</strong> button. Then press <strong>...</strong> and choose the <code>.flver</code> you made in the <a href="../flver/">Flver step</a>.</li>
+<li>Select <strong>Write to Platform</strong>.</li>
+<li>Press <strong>...</strong> and choose where to save the <code>.xml</code>. It has to be the folder your FBX is in, <code>export_data\bin</code> or your own <strong>Export folder</strong>. Havok can't write the file outside of the project location.</li>
+<li>In <strong>Format</strong>, choose <strong>XML</strong>.</li>
+<li>Press <strong>Run Configuration</strong>.</li>
+<li>Convert the <code>.xml</code> to a 2014 <code>.xml</code> with <a href="https://github.com/The12thAvenger/DS3HavokConverter/releases/tag/v1.1">DS3HavokConverter</a>. The console should not give you any warnings.</li>
+<li>Convert the new <code>.xml</code> to <code>.hkx</code> with <a href="https://discord.com/channels/529802828278005773/529900741998149643/699509305929629849">hkxpackbb</a>.</li>
+</ol>
+</div>
+</div>
+</div>
+<h2 id="put-it-in-the-game">Put it in the game</h2>
+<ol>
+<li>Go to the folder you unpacked from the <code>.dcx</code> in the <a href="../flver/#before-you-start">Flver step</a>.</li>
+<li>Replace the <code>.hkx</code> in it with your new one. If you saved the <code>.flver</code> outside of this folder for any reason, replace it too. Give them the same names as the original files. If you want to use your own names, change them in <code>_witchy-bnd4.xml</code> too.</li>
+<li>Drop the folder on <code>WitchyBND.exe</code>. It packs the folder back into a <code>.dcx</code>.</li>
+</ol>
+<p>From here you should know how to install the mod. Test it in the game and see if there are any issues left.</p>
+<p>Something doesn't work? See <a href="../troubleshooting/">Troubleshooting</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Tlarok
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["header.autohide", "navigation.tabs", "navigation.indexes", "navigation.instant", "navigation.tracking", "navigation.top", "search.highlight", "search.share", "search.suggest"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
